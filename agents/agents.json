@@ -1,0 +1,12 @@
+{
+  "ecosystem": "Dragon 9 / Fluid Motion",
+  "workspace": "unified-studio",
+  "leadership": [
+    { "name": "Papa", "role": "Sovereign Bank Manager & Financial Governance", "status": "active" },
+    { "name": "Grandma", "role": "Secretary Assistant & Operations Lead", "status": "active" },
+    { "name": "Nina", "role": "Creative & Workflow Coordinator", "status": "active" },
+    { "name": "RepoMan", "role": "GitHub Repository & Version Control Manager", "status": "active" }
+  ],
+  "total_agents": 27,
+  "clock_framework": "26.66-hour cycle with 54-minute hours and 18-minute Apex periods"
+}

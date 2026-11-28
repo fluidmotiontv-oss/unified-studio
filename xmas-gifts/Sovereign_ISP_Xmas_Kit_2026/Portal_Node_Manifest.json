@@ -1,0 +1,16 @@
+{
+  "id": "repo-sovereign-isp",
+  "name": "sovereign-isp-gateway",
+  "path": "/isp",
+  "status": "active",
+  "telemetry": {
+    "requestRate": 14,
+    "latencyMs": 3,
+    "activeConnections": 1
+  },
+  "coordinates": [
+    2,
+    -2,
+    3
+  ]
+}

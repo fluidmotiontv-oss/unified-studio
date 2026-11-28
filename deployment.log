@@ -1,0 +1,7 @@
+=== Initializing Sovereign Stack Deployment ==
+[OK] Found dependency: node
+[WARNING] Required tool 'bun' is not installed.
+[OK] Found dependency: python3
+[OK] Found dependency: ffmpeg
+[OK] Found dependency: git
+=== Sovereign Stack Ready for Execution ==

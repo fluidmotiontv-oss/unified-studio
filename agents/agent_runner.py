@@ -9,9 +9,15 @@ with open(manifest_path, "r") as f:
 print(f"=== {data['ecosystem']} Agent Ecosystem Initialized ===")
 print(f"Workspace: {data['workspace']}")
 print(f"Total Agents Active: {data['total_agents']}")
-print("Leadership Suite:")
+print(f"Clock Framework: {data['clock_framework']}\n")
+
+print("--- Leadership Suite ---_\n")
 for agent in data['leadership']:
-    print(f" - {agent['name']}: {agent['role']}")
+    print(f" [{agent['id']}] {agent['name']} — {agent['role']} ({agent['status']})")
+
+print("\n--- Family Roster (Specialist Agents) ---")
+for agent in data['family_members']:
+    print(f" [{agent['id']}] {agent['name']} — {agent['role']}")
 
 print("\n--- RepoMan Git Status Audit & Auto-Commit ---")
 workspace_dir = os.path.expanduser("~/unified-studio")
@@ -21,7 +27,6 @@ if not os.path.exists(root_git):
     print("[RepoMan]: Initializing git repository at unified-studio root...")
     subprocess.run(["git", "-C", workspace_dir, "init"], check=True, capture_output=True)
 
-# Check status before committing
 result = subprocess.run(["git", "-C", workspace_dir, "status", "-s"], capture_output=True, text=True)
 if result.stdout.strip():
     print("Changes detected:")

@@ -1,12 +1,149 @@
 {
   "ecosystem": "Dragon 9 / Fluid Motion",
   "workspace": "unified-studio",
-  "leadership": [
-    { "name": "Papa", "role": "Sovereign Bank Manager & Financial Governance", "status": "active" },
-    { "name": "Grandma", "role": "Secretary Assistant & Operations Lead", "status": "active" },
-    { "name": "Nina", "role": "Creative & Workflow Coordinator", "status": "active" },
-    { "name": "RepoMan", "role": "GitHub Repository & Version Control Manager", "status": "active" }
-  ],
   "total_agents": 27,
-  "clock_framework": "26.66-hour cycle with 54-minute hours and 18-minute Apex periods"
+  "clock_framework": "26.66-hour cycle with 54-minute hours and 18-minute Apex periods",
+  "leadership": [
+    {
+      "id": 1,
+      "name": "Papa",
+      "role": "Sovereign Bank Manager & Financial Governance",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Grandma",
+      "role": "Secretary Assistant & Operations Lead",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Nina",
+      "role": "Creative & Workflow Coordinator",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "name": "RepoMan",
+      "role": "GitHub Repository & Version Control Manager",
+      "status": "active"
+    }
+  ],
+  "family_members": [
+    {
+      "id": 5,
+      "name": "Aria",
+      "role": "Audio & 432Hz Harmonic Tuning Specialist"
+    },
+    {
+      "id": 6,
+      "name": "Blaze",
+      "role": "Blender 3D & Cyber Dragon Animation Engine"
+    },
+    {
+      "id": 7,
+      "name": "Cipher",
+      "role": "Spatial Cipher & Geometric Design Coordinator"
+    },
+    {
+      "id": 8,
+      "name": "Dash",
+      "role": "Real-time WebGL & Three.js Rendering Lead"
+    },
+    {
+      "id": 9,
+      "name": "Echo",
+      "role": "Voiceover & Media Scripting Specialist"
+    },
+    {
+      "id": 10,
+      "name": "Fern",
+      "role": "Botanical Chemistry & Native Flora Portal Architect"
+    },
+    {
+      "id": 11,
+      "name": "Grip",
+      "role": "Surfing Footage & Wave Bar Analytics Director"
+    },
+    {
+      "id": 12,
+      "name": "Helix",
+      "role": "PWAWA Offline Architecture & Service Worker Lead"
+    },
+    {
+      "id": 13,
+      "name": "Index",
+      "role": "Database & Sovereign Storefront Ledger Manager"
+    },
+    {
+      "id": 14,
+      "name": "Jett",
+      "role": "Mesh Network & P2P Connectivity Engineer"
+    },
+    {
+      "id": 15,
+      "name": "Kimi",
+      "role": "AI Model Routing & Semantic Translation Specialist"
+    },
+    {
+      "id": 16,
+      "name": "Luna",
+      "role": "UI/UX FlowTouch 3D Experience Designer"
+    },
+    {
+      "id": 17,
+      "name": "Milo",
+      "role": "Token Economy & Deniro 9 Reward Coordinator"
+    },
+    {
+      "id": 18,
+      "name": "Nova",
+      "role": "Nginx, Caddy & Cloudflare Tunnel Administrator"
+    },
+    {
+      "id": 19,
+      "name": "Orion",
+      "role": "Constellation Viewer & Star Map Navigator"
+    },
+    {
+      "id": 20,
+      "name": "Pixel",
+      "role": "Apparel Graphics & Wildlife Vector Stylist"
+    },
+    {
+      "id": 21,
+      "name": "Quill",
+      "role": "Comedy Novel & Branching Narrative Author"
+    },
+    {
+      "id": 22,
+      "name": "Riva",
+      "role": "Tidal Pool & Coastal Engineering Consultant"
+    },
+    {
+      "id": 23,
+      "name": "Sage",
+      "role": "Beekeeping, Composting & Permaculture Advisor"
+    },
+    {
+      "id": 24,
+      "name": "Tonic",
+      "role": "Shaved Ice, Nabe & Culinary Recipe Curator"
+    },
+    {
+      "id": 25,
+      "name": "Umbra",
+      "role": "Security, Firewall & WireGuard VPN Enforcer"
+    },
+    {
+      "id": 26,
+      "name": "Velo",
+      "role": "Subaru Levorg & Wheel Configurator Liaison"
+    },
+    {
+      "id": 27,
+      "name": "Zenith",
+      "role": "Apex Period & 26.66-Hour Clock Synchronizer"
+    }
+  ]
 }

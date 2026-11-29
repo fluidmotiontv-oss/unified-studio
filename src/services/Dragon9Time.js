@@ -151,3 +151,9 @@ export class Dragon9Time {
 }
 
 export const dragon9Time = new Dragon9Time();
+
+export const STATIONS = [
+  { id: 'fluidmotion-tech', name: 'Fluid Motion Tech', url: 'https://fluidmotiontv.tech', freq: '432 Hz' },
+  { id: 'fluidmotion-site', name: 'Fluid Motion Site', url: 'https://fluidmotiontv.site', freq: '528 Hz' },
+  { id: 'dragon9-online', name: 'Dragon 9 Online', url: 'https://dragon9.online', freq: '963 Hz' }
+];

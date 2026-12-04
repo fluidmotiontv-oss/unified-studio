@@ -1,111 +1,85 @@
 import React, { useState } from 'react';
 
-export function BeachfrontShop({ onOpenStudio }) {
-  const [selectedBook, setSelectedBook] = useState(null);
-  const [cartMessage, setCartMessage] = useState('');
+export default function BeachfrontShop() {
+const [selectedCategory, setSelectedCategory] = useState('all');
 
-  const books = [
-    { id: 1, title: "Distinguished Thoughts: Book I", price: 9, subtitle: "The Architecture of Fluid Cognition", desc: "Foundational digital edition exploring harmonic flow and cognitive architecture." },
-    { id: 2, title: "The Dragon 9 Temporal Handbook", price: 27, subtitle: "26 x 54-Minute Hour Engine & Apex Wedges", desc: "Master guide to celestial harmonics, Pythagorean tuning (432Hz/528Hz), and temporal navigation." },
-    { id: 3, title: "Angles and Daemons", price: 54, subtitle: "Sacred Geometry & Field Manifolds", desc: "Advanced treatises on toroidal waveforms, multidimensional space, and structural resonance." }
-  ];
+// Sovereign catalog: Books and Software Packages
+// PayPal business checkout routed strictly to fluidmotion.tv@gmail.com
+const catalog = [
+// Books & Digital Editions
+{ id: 1, type: 'book', title: 'Distinguished Thoughts', price: 27, desc: 'Dr. Agonine philosophical & architectural compendium.' },
+{ id: 2, type: 'book', title: 'Angles and Daemons', price: 54, desc: 'Geometric harmonics and dimensional exploration.' },
+{ id: 3, type: 'book', title: 'The Augmentum', price: 270, desc: 'Advanced media frameworks and temporal design.' },
+{ id: 4, type: 'book', title: 'The Fluid Motion of the Future', price: 540, desc: 'Sovereign digital media and coastal broadcast theory.' },
+{ id: 5, type: 'book', title: 'Dragon 9 Temporal Clock Handbook', price: 9, desc: '26 x 54-minute hour cycle and harmonic timekeeping guide.' },
 
-  const handleBuy = (book) => {
-    // PayPal business checkout routed strictly to fluidmotion.tv@gmail.com
-    const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(book.title)}&amount=${book.price}&currency_code=USD`;
-    window.open(paypalUrl, '_blank');
-    setCartMessage(`Redirecting to secure PayPal checkout for ${book.title} ($${book.price} USD)...`);
-  };
+// Software Packages & Tooling Editions
+{ id: 6, type: 'software', title: 'FlowTouch 3D Spatial Viewer (Standard Edition)', price: 270, desc: 'Interactive Three.js WebGL spatial viewer and Sovereign Storefront build.' },
+{ id: 7, type: 'software', title: 'Dragon 9 Autonomous Agent Roster & Pipeline Kit', price: 540, desc: 'AntiX Linux anti-systemd automation scripts and 27-agent configuration.' },
+{ id: 8, type: 'software', title: 'Sovereign ISP & Holiday Deployment Bundle', price: 810, desc: 'Complete static deployment assets, CNAME configurations, and push scripts.' },
+{ id: 9, type: 'software', title: 'Dragon 9 Enterprise Temporal Engine Suite', price: 5400, desc: 'Full sovereign temporal calculation engine, WebSocket server, and ledger node.' }
+];
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 text-slate-100 font-sans overflow-y-auto">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-slate-950/80 backdrop-blur border-b border-indigo-500/30 px-6 py-4 flex items-center justify-between">
+const filteredItems = selectedCategory === 'all' 
+? catalog 
+: catalog.filter(item => item.type === selectedCategory);
+
+const handleCheckout = (item) => {
+const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(item.title)}&amount=${item.price}&currency_code=USD`;
+window.open(paypalUrl, '_blank');
+};
+
+return (
+<div style={{ padding: '2rem', background: '#0a0a0c', color: '#e0e0e0', minHeight: '100vh', fontFamily: 'sans-serif' }}>
+  <header style={{ textAlign: 'center', marginBottom: '2rem' }}>
+    <h1 style={{ fontSize: '2.5rem', color: '#00ffcc', margin: '0 0 0.5rem 0' }}>Fluid Motion TV • Sovereign Storefront</h1>
+    <p style={{ color: '#888', fontSize: '1.1rem' }}>West Coast, New Zealand (Tauranganui Beach) • Books & Software Packages</p>
+    <p style={{ color: '#00ffcc', fontSize: '0.9rem', marginTop: '0.5rem' }}>Sovereign USD Tiers ($3 - $5,400)</p>
+  </header>
+
+  <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem' }}>
+    <button 
+      onClick={() => setSelectedCategory('all')} 
+      style={{ background: selectedCategory === 'all' ? '#00ffcc' : '#222', color: selectedCategory === 'all' ? '#000' : '#fff', border: '1px solid #00ffcc', padding: '0.5rem 1.5rem', cursor: 'pointer', borderRadius: '4px' }}>
+      All Editions
+    </button>
+    <button 
+      onClick={() => setSelectedCategory('book')} 
+      style={{ background: selectedCategory === 'book' ? '#00ffcc' : '#222', color: selectedCategory === 'book' ? '#000' : '#fff', border: '1px solid #00ffcc', padding: '0.5rem 1.5rem', cursor: 'pointer', borderRadius: '4px' }}>
+      Books & Tomes
+    </button>
+    <button 
+      onClick={() => setSelectedCategory('software')} 
+      style={{ background: selectedCategory === 'software' ? '#00ffcc' : '#222', color: selectedCategory === 'software' ? '#000' : '#fff', border: '1px solid #00ffcc', padding: '0.5rem 1.5rem', cursor: 'pointer', borderRadius: '4px' }}>
+      Software Packages
+    </button>
+  </div>
+
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', maxWidth: '1200px', margin: '0 auto' }}>
+    {filteredItems.map(item => (
+      <div key={item.id} style={{ background: '#141418', border: '1px solid #2a2a35', borderRadius: '8px', padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <div>
-          <span className="text-xs uppercase tracking-widest text-indigo-400 font-bold">
-            West Coast, New Zealand • Tauranganui Beach
+          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', background: item.type === 'book' ? '#004444' : '#442244', color: '#00ffcc', padding: '0.2rem 0.6rem', borderRadius: '4px', display: 'inline-block', marginBottom: '0.75rem' }}>
+            {item.type}
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            🌊 Dragon 9 • Beachfront Holographic Shop
-          </h1>
+          <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem', color: '#fff' }}>{item.title}</h3>
+          <p style={{ color: '#aaa', fontSize: '0.95rem', lineHeight: '1.4', marginBottom: '1.5rem' }}>{item.desc}</p>
         </div>
-        {onOpenStudio && (
-          <button onClick={onOpenStudio} className="text-xs px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-            Studio Deck
+        <div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#00ffcc', marginBottom: '1rem' }}>${item.price} USD</div>
+          <button 
+            onClick={() => handleCheckout(item)}
+            style={{ width: '100%', background: '#00ffcc', color: '#000', border: 'none', padding: '0.75rem', fontWeight: 'bold', borderRadius: '4px', cursor: 'pointer' }}>
+            Acquire via PayPal
           </button>
-        )}
-      </header>
+        </div>
+      </div>
+    ))}
+  </div>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 space-y-12">
-        {/* Hero Banner */}
-        <section className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
-            Sovereign Digital Editions • USD Tiers ($3 - $5,400)
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Step Into the Holographic Library
-          </h2>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            Welcome to the 3D beachfront storefront. Explore our digital publications displayed live on floating holographic pedestals powered by the Dragon 9 ecosystem.
-          </p>
-        </section>
-
-        {/* 3D Holographic Pedestals Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {books.map((book) => (
-            <div key={book.id} className="relative group bg-slate-900/90 border border-indigo-500/30 hover:border-indigo-400 rounded-3xl p-6 shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
-              {/* Holographic Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-transparent rounded-3xl pointer-events-none group-hover:from-indigo-500/20 transition" />
-
-              <div>
-                {/* Holographic Pedestal Graphic Placeholder */}
-                <div className="w-full h-48 rounded-2xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-900/50 border border-indigo-500/30 flex flex-col items-center justify-center p-4 mb-6 relative overflow-hidden shadow-inner">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-500/20 via-transparent to-transparent animate-pulse" />
-                  <div className="w-16 h-16 rounded-full bg-indigo-500/30 border border-indigo-400/50 flex items-center justify-center text-2xl shadow-lg mb-2 z-10">
-                    📖
-                  </div>
-                  <span className="text-xs uppercase tracking-widest text-indigo-300 font-mono z-10">
-                    Hologram Pedestal #{book.id}
-                  </span>
-                  <div className="absolute bottom-0 w-32 h-2 bg-indigo-400/50 blur-md rounded-full" />
-                </div>
-
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                    Digital Edition
-                  </span>
-                  <span className="text-xl font-black text-emerald-400">
-                    ${book.price} USD
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-1">{book.title}</h3>
-                <p className="text-xs font-medium text-indigo-300 mb-3">{book.subtitle}</p>
-                <p className="text-slate-300 text-sm leading-relaxed mb-6">{book.desc}</p>
-              </div>
-
-              <button
-                onClick={() => handleBuy(book)}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
-              >
-                <span>Acquire Digital Edition</span>
-                <span className="text-xs bg-black/30 px-2 py-0.5 rounded">${book.price} USD</span>
-              </button>
-            </div>
-          ))}
-        </section>
-
-        {cartMessage && (
-          <div className="p-4 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-center text-sm font-medium animate-fade-in">
-            {cartMessage}
-          </div>
-        )}
-
-        {/* Footer Info */}
-        <footer className="text-center text-xs text-slate-500 pt-8 border-t border-slate-900">
-          Secure PayPal Checkout routed strictly to fluidmotion.tv@gmail.com • Dragon 9 Sovereign Engine
-        </footer>
-      </main>
-    </div>
-  );
+  <footer style={{ textAlign: 'center', marginTop: '4rem', color: '#555', fontSize: '0.85rem' }}>
+    Secure PayPal Checkout routed strictly to fluidmotion.tv@gmail.com • Dragon 9 Sovereign Engine
+  </footer>
+</div>
+);
 }

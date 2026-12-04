@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function BeachfrontShop() {
+export function BeachfrontShop() {
 const [selectedCategory, setSelectedCategory] = useState('all');
 
 // Sovereign catalog: Books and Software Packages

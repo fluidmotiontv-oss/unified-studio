@@ -1,15 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fluid Motion Unified Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fluid Motion TV • Dragon 9 Sovereign Sanctuary</title>
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0c;
+    color: #e0e0e0;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .sanctuary-banner {
+    background: linear-gradient(135deg, #141418 0%, #1f1f2e 100%);
+    border-bottom: 1px solid #00ffcc33;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .sanctuary-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .sanctuary-btn {
+    background: #00ffcc15;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.2s;
+  }
+  .sanctuary-btn:hover {
+    background: #00ffcc;
+    color: #000;
+  }
+</style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<div class="sanctuary-banner">
+  <div>
+    <strong style="color: #00ffcc;">Fluid Motion TV</strong> • West Coast, New Zealand (Tauranganui Beach)
+  </div>
+  <div class="sanctuary-links">
+    <a href="/assets/aistudio/fluid_motion_tv_3d_storefront_ee1698ca.html" target="_blank" class="sanctuary-btn">3D Storefront Sanctuary</a>
+    <a href="/assets/aistudio/fluid_motion_tv_tech_sanctuary_eef10f40.html" target="_blank" class="sanctuary-btn">Tech Sanctuary</a>
+    <a href="/assets/aistudio/dragon_9_sovereign_temporal_harmonic_sanctuary_55eaa9fb.html" target="_blank" class="sanctuary-btn">Dragon 9 Harmonic Sanctuary</a>
+  </div>
+</div>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

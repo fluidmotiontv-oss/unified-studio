@@ -11,7 +11,7 @@ if [ -d "unified-studio/.git" ]; then
 elif [ -d ".git" ]; then
     echo "Inside repository workspace."
 else
-    git clone https://github.com/fluidmotiontv-oss/unified-studio.git
+    git clone git@github.com:fluidmotiontv-oss/unified-studio.git
     cd unified-studio
 fi
 
@@ -20,7 +20,7 @@ git config --global user.name "Timothy Dwen"
 git config --global user.email "fluidmotion.tv@gmail.com"
 
 # Set authenticated remote with your token
-git remote set-url origin https://${GH_TOKEN:-}@github.com/fluidmotiontv-oss/unified-studio.git
+git remote set-url origin git@github.com:fluidmotiontv-oss/unified-studio.git
 
 echo ""
 echo "🔄 Pulling latest updates with rebase..."

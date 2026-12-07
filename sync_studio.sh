@@ -12,11 +12,11 @@ if [ -d "unified-studio/.git" ]; then
 elif [ -d ".git" ]; then
     echo "Already inside unified-studio repository."
 else
-    git clone https://github.com/fluidmotiontv-oss/unified-studio.git
+    git clone git@github.com:fluidmotiontv-oss/unified-studio.git
     cd unified-studio
 fi
 
-git remote set-url origin https://${GH_TOKEN:-}@github.com/fluidmotiontv-oss/unified-studio.git
+git remote set-url origin git@github.com:fluidmotiontv-oss/unified-studio.git
 git pull origin main --rebase
 git push origin main
 

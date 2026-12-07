@@ -1731,15 +1731,6 @@
 ./deploy.sh
 ./deploy_all_domains.sh
 ./deploy_sales_ecosystem.sh
-./dist
-./dist/CNAME
-./dist/assets
-./dist/assets/index-C2T_0M8S.css
-./dist/assets/index-DY2ZqhQg.js
-./dist/assets/vendor-nf7bT_Uh.js
-./dist/index.html
-./dist/media
-./dist/media/holiday_park_revamp_teaser.mp4
 ./ebooks
 ./ebooks/Angles_and_Daemons.pdf
 ./ebooks/Dragon9_Temporal_Clock_Handbook.pdf

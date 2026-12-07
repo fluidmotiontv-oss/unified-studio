@@ -1,0 +1,18 @@
+{
+  "ecosystem": "Dragon 9 / Fluid Motion TV",
+  "node": "West Coast, New Zealand (beach: Tauranganui)",
+  "temporal_engine": "26x54m + 2x18m Apex (432Hz/528Hz)",
+  "total_agents": 27,
+  "command_leadership": [
+    {"id": 1, "name": "Papa", "role": "Chief Sovereign Architect & Core Infrastructure"},
+    {"id": 2, "name": "Grandma", "role": "Ledger Auditor, Memory Preservation & Trust Integrity"},
+    {"id": 3, "name": "Nina", "role": "3D Spatial WebGL, FlowTouch & Media Pipeline Director"},
+    {"id": 4, "name": "RepoMan", "role": "GitHub fluidmotiontv-oss Sync & Deployment Enforcer"}
+  ],
+  "divisions": {
+    "media_and_audio": ["SuperPuffDirector", "Pythagorean432Synth", "FFmpegEncoder", "DubReggaeMixer", "DawnRainstarCurator", "RawProofDeck"],
+    "spatial_and_3d": ["FlowTouchRenderer", "FernsAndFlowsPortal", "HologramPedestalOps", "BodyboardConfigurator", "KombuchaGuardian", "AntigravityPhysics"],
+    "network_and_mesh": ["SovereignISPMesh", "WireGuardTunnel", "CloudflareEdge", "HolidayParkNode", "Deniro9LedgerKeeper", "StarlinkRouter"],
+    "chronos_and_data": ["Dragon9ClockSync", "ApexStillnessMonitor", "Harmonic33Grid", "ZeroHarvestGuard", "PayPalIPNVerifier"]
+  }
+}

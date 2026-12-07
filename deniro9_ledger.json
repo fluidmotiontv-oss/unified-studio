@@ -1,0 +1,10 @@
+{
+  "currency": "Deniro 9 (D9)",
+  "pegged_multiples": [3, 9, 18, 27, 54, 270, 540, 810, 1800, 2700, 5400],
+  "paypal_endpoint": "fluidmotion.tv@gmail.com",
+  "balances": {
+    "sovereign_treasury": 9999,
+    "community_rewards": 2700
+  },
+  "transactions": []
+}

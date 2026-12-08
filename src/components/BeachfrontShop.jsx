@@ -17,7 +17,8 @@ const catalog = [
 { id: 6, type: 'software', title: 'FlowTouch 3D Spatial Viewer (Standard Edition)', price: 270, desc: 'Interactive Three.js WebGL spatial viewer and Sovereign Storefront build.' },
 { id: 7, type: 'software', title: 'Dragon 9 Autonomous Agent Roster & Pipeline Kit', price: 540, desc: 'AntiX Linux anti-systemd automation scripts and 27-agent configuration.' },
 { id: 8, type: 'software', title: 'Sovereign ISP & Holiday Deployment Bundle', price: 810, desc: 'Complete static deployment assets, CNAME configurations, and push scripts.' },
-{ id: 9, type: 'software', title: 'Dragon 9 Enterprise Temporal Engine Suite', price: 5400, desc: 'Full sovereign temporal calculation engine, WebSocket server, and ledger node.' }
+{ id: 9, type: 'software', title: 'Dragon 9 Enterprise Temporal Engine Suite', price: 5400, desc: 'Full sovereign temporal calculation engine, WebSocket server, and ledger node.' },
+  { id: 10, type: 'book', title: 'West Coast Signal Primer', price: 3, desc: 'Foundational coastal broadcast notes and harmonic quickstart.' },
 ];
 
 const filteredItems = selectedCategory === 'all' 
@@ -46,7 +47,7 @@ return (
     <button 
       onClick={() => setSelectedCategory('book')} 
       style={{ background: selectedCategory === 'book' ? '#00ffcc' : '#222', color: selectedCategory === 'book' ? '#000' : '#fff', border: '1px solid #00ffcc', padding: '0.5rem 1.5rem', cursor: 'pointer', borderRadius: '4px' }}>
-      Books & Tomes
+      Books & Editions
     </button>
     <button 
       onClick={() => setSelectedCategory('software')} 

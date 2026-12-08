@@ -223,142 +223,152 @@
     setInterval(tickClock, 1000);
 
     let THREE = null;
-    for (const url of ["./js/three.module.js", "https://unpkg.com/three@0.169.0/build/three.module.js"]) {
-      try {
-        THREE = await import(url);
-        if (THREE) break;
-      } catch (_) {}
-    }
 
-    function makeLandmark(T, shape, color) {
-      const mat = new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, roughness: 0.35 });
-      if (shape === "arch" || shape === "ring") return new T.Mesh(new T.TorusGeometry(0.32, 0.09, 14, 28), mat);
-      if (shape === "pedestal") return new T.Mesh(new T.CylinderGeometry(0.26, 0.34, 0.55, 18), mat);
-      if (shape === "shaft") return new T.Mesh(new T.BoxGeometry(0.34, 1.15, 0.34), mat);
-      if (shape === "monolith") return new T.Mesh(new T.BoxGeometry(0.32, 0.85, 0.16), mat);
-      if (shape === "vault") return new T.Mesh(new T.DodecahedronGeometry(0.34, 0), mat);
-      if (shape === "board") return new T.Mesh(new T.CapsuleGeometry(0.14, 0.55, 6, 12), mat);
-      if (shape === "stage") return new T.Mesh(new T.ConeGeometry(0.38, 0.65, 4), mat);
-      return new T.Mesh(new T.OctahedronGeometry(0.34, 0), mat);
-    }
-
-    if (THREE) {
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x040812);
-      scene.fog = new THREE.FogExp2(0x040812, 0.032);
-      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
-
-      scene.add(new THREE.AmbientLight(0x38bdf8, 1.1));
-      const pLight = new THREE.PointLight(0xf59e0b, 3.2, 30);
-      pLight.position.set(0, 6, 0);
-      scene.add(pLight);
-
-      const oceanDeck = new THREE.Mesh(
-        new THREE.CircleGeometry(7.2, 48),
-        new THREE.MeshStandardMaterial({ color: 0x072540, roughness: 0.25, metalness: 0.4 })
-      );
-      oceanDeck.rotation.x = -Math.PI / 2;
-      oceanDeck.position.y = -2.2;
-      scene.add(oceanDeck);
-
-      const hub = new THREE.Mesh(
-        new THREE.OctahedronGeometry(1.15, 1),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true })
-      );
-      scene.add(hub);
-
-      const raycaster = new THREE.Raycaster();
-      const pointer = new THREE.Vector2();
-
-      const nodeMeshes = ZONES.map((z, idx) => {
-        const [x, y, zPos] = getNodePos(idx, ZONES.length);
-        const mesh = makeLandmark(THREE, z.shape, z.color);
-        mesh.position.set(x, y, zPos);
-        mesh.userData.zoneIndex = idx;
-        scene.add(mesh);
-        return mesh;
-      });
-
-      canvas.addEventListener("pointerup", (e) => {
-        if (moved) return;
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(nodeMeshes, false);
-        if (hits.length > 0) selectZone(hits[0].object.userData.zoneIndex);
-      });
-
-      const grid = new THREE.GridHelper(18, 14, 0x38bdf8, 0x1e293b);
-      grid.position.y = -2.19;
-      scene.add(grid);
-
-      function resize() {
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+    async function loadThreeModule() {
+      for (const url of ["./js/three.module.js", "https://unpkg.com/three@0.169.0/build/three.module.js"]) {
+        try {
+          const mod = await import(url);
+          if (mod) return mod;
+        } catch (_) {}
       }
-      window.addEventListener("resize", resize);
-      resize();
+      return null;
+    }
 
-      function render(t) {
+    async function initViewer() {
+      THREE = await loadThreeModule();
+
+      function makeLandmark(T, shape, color) {
+        const mat = new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, roughness: 0.35 });
+        if (shape === "arch" || shape === "ring") return new T.Mesh(new T.TorusGeometry(0.32, 0.09, 14, 28), mat);
+        if (shape === "pedestal") return new T.Mesh(new T.CylinderGeometry(0.26, 0.34, 0.55, 18), mat);
+        if (shape === "shaft") return new T.Mesh(new T.BoxGeometry(0.34, 1.15, 0.34), mat);
+        if (shape === "monolith") return new T.Mesh(new T.BoxGeometry(0.32, 0.85, 0.16), mat);
+        if (shape === "vault") return new T.Mesh(new T.DodecahedronGeometry(0.34, 0), mat);
+        if (shape === "board") return new T.Mesh(new T.CapsuleGeometry(0.14, 0.55, 6, 12), mat);
+        if (shape === "stage") return new T.Mesh(new T.ConeGeometry(0.38, 0.65, 4), mat);
+        return new T.Mesh(new T.OctahedronGeometry(0.34, 0), mat);
+      }
+
+      if (THREE) {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x040812);
+        scene.fog = new THREE.FogExp2(0x040812, 0.032);
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+
+        scene.add(new THREE.AmbientLight(0x38bdf8, 1.1));
+        const pLight = new THREE.PointLight(0xf59e0b, 3.2, 30);
+        pLight.position.set(0, 6, 0);
+        scene.add(pLight);
+
+        const oceanDeck = new THREE.Mesh(
+          new THREE.CircleGeometry(7.2, 48),
+          new THREE.MeshStandardMaterial({ color: 0x072540, roughness: 0.25, metalness: 0.4 })
+        );
+        oceanDeck.rotation.x = -Math.PI / 2;
+        oceanDeck.position.y = -2.2;
+        scene.add(oceanDeck);
+
+        const hub = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.15, 1),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true })
+        );
+        scene.add(hub);
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        const nodeMeshes = ZONES.map((z, idx) => {
+          const [x, y, zPos] = getNodePos(idx, ZONES.length);
+          const mesh = makeLandmark(THREE, z.shape, z.color);
+          mesh.position.set(x, y, zPos);
+          mesh.userData.zoneIndex = idx;
+          scene.add(mesh);
+          return mesh;
+        });
+
+        canvas.addEventListener("pointerup", (e) => {
+          if (moved) return;
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(nodeMeshes, false);
+          if (hits.length > 0) selectZone(hits[0].object.userData.zoneIndex);
+        });
+
+        const grid = new THREE.GridHelper(18, 14, 0x38bdf8, 0x1e293b);
+        grid.position.y = -2.19;
+        scene.add(grid);
+
+        function resize() {
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        function render(t) {
+          requestAnimationFrame(render);
+          const s = (t || 0) * 0.001;
+          pulse = Math.max(0, pulse - 0.015);
+          hub.rotation.y = s * 0.4;
+          hub.scale.setScalar(1 + Math.sin(s * 2) * 0.05 + pulse * 0.2);
+
+          nodeMeshes.forEach((m, i) => {
+            const active = i === selectedIdx;
+            const targetScale = active ? 1.5 + pulse * 0.35 : 1.0;
+            m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.15);
+            m.rotation.y = s * 0.7 + i;
+            m.position.y = getNodePos(i, ZONES.length)[1] + Math.sin(s * 2 + i) * 0.12;
+          });
+
+          camera.position.x = dist * Math.cos(pitch) * Math.sin(yaw);
+          camera.position.y = dist * Math.sin(pitch);
+          camera.position.z = dist * Math.cos(pitch) * Math.cos(yaw);
+          camera.lookAt(0, 0, 0);
+          renderer.render(scene, camera);
+        }
         requestAnimationFrame(render);
-        const s = (t || 0) * 0.001;
-        pulse = Math.max(0, pulse - 0.015);
-        hub.rotation.y = s * 0.4;
-        hub.scale.setScalar(1 + Math.sin(s * 2) * 0.05 + pulse * 0.2);
-
-        nodeMeshes.forEach((m, i) => {
-          const active = i === selectedIdx;
-          const targetScale = active ? 1.5 + pulse * 0.35 : 1.0;
-          m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.15);
-          m.rotation.y = s * 0.7 + i;
-          m.position.y = getNodePos(i, ZONES.length)[1] + Math.sin(s * 2 + i) * 0.12;
+      } else {
+        const ctx = canvas.getContext("2d");
+        let projected = [];
+        function resize2d() { canvas.width = innerWidth; canvas.height = innerHeight; }
+        window.addEventListener("resize", resize2d);
+        resize2d();
+        canvas.addEventListener("pointerup", (e) => {
+          if (moved) return;
+          const hit = projected.find((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) <= p.r + 8);
+          if (hit) selectZone(hit.idx);
         });
-
-        camera.position.x = dist * Math.cos(pitch) * Math.sin(yaw);
-        camera.position.y = dist * Math.sin(pitch);
-        camera.position.z = dist * Math.cos(pitch) * Math.cos(yaw);
-        camera.lookAt(0, 0, 0);
-        renderer.render(scene, camera);
-      }
-      requestAnimationFrame(render);
-    } else {
-      const ctx = canvas.getContext("2d");
-      let projected = [];
-      function resize2d() { canvas.width = innerWidth; canvas.height = innerHeight; }
-      window.addEventListener("resize", resize2d);
-      resize2d();
-      canvas.addEventListener("pointerup", (e) => {
-        if (moved) return;
-        const hit = projected.find((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) <= p.r + 8);
-        if (hit) selectZone(hit.idx);
-      });
-      function draw2d(t) {
+        function draw2d(t) {
+          requestAnimationFrame(draw2d);
+          const s = (t || 0) * 0.001;
+          pulse = Math.max(0, pulse - 0.015);
+          ctx.fillStyle = "#040812";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2 - 20;
+          const rad = Math.min(cx, cy) * 0.58 * (10.5 / dist);
+          projected = ZONES.map((z, idx) => {
+            const ang = (idx / ZONES.length) * Math.PI * 2 + yaw * 0.35;
+            const x = cx + Math.cos(ang) * rad;
+            const y = cy + Math.sin(ang) * rad * Math.cos(pitch * 0.6);
+            const r = idx === selectedIdx ? 12 + pulse * 5 : 7;
+            ctx.fillStyle = idx === selectedIdx ? "#fbbf24" : "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(x, y, r + Math.sin(s * 2 + idx) * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            return { idx, x, y, r };
+          });
+        }
         requestAnimationFrame(draw2d);
-        const s = (t || 0) * 0.001;
-        pulse = Math.max(0, pulse - 0.015);
-        ctx.fillStyle = "#040812";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        const cx = canvas.width / 2;
-        const cy = canvas.height / 2 - 20;
-        const rad = Math.min(cx, cy) * 0.58 * (10.5 / dist);
-        projected = ZONES.map((z, idx) => {
-          const ang = (idx / ZONES.length) * Math.PI * 2 + yaw * 0.35;
-          const x = cx + Math.cos(ang) * rad;
-          const y = cy + Math.sin(ang) * rad * Math.cos(pitch * 0.6);
-          const r = idx === selectedIdx ? 12 + pulse * 5 : 7;
-          ctx.fillStyle = idx === selectedIdx ? "#fbbf24" : "#38bdf8";
-          ctx.beginPath();
-          ctx.arc(x, y, r + Math.sin(s * 2 + idx) * 1.5, 0, Math.PI * 2);
-          ctx.fill();
-          return { idx, x, y, r };
-        });
       }
-      requestAnimationFrame(draw2d);
     }
+
+    initViewer();
   </script>
 <!-- FMTV_WORLD_ENVIRONMENT_ENGINE -->
 <script type="module">

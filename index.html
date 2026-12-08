@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fluid Motion TV | FlowTouch 3D 14-Zone Spatial World</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040812;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(8, 14, 26, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+    }
+    .btn {
+      cursor: pointer;
+      background: rgba(14, 116, 144, 0.35);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.gold {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .dock-inner {
+      pointer-events: auto;
+      background: rgba(8, 14, 26, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+    }
+    .zone-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .zbtn {
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .zbtn.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .gold-text { color: #fbbf24; font-weight: 800; }
+    .muted { color: #94a3b8; font-size: 12px; }
+  </style>
+  <script type="module" crossorigin src="/assets/index-CPv4tBcX.js"></script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div class="hud">
+    <div class="panel">
+      <div><strong>FlowTouch 3D · 14-Zone Spatial World</strong> · West Coast, NZ (Tauranganui)</div>
+      <div class="muted">Hosted on GitHub · Click landmark or bar · Drag to orbit · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
+    </div>
+    <div class="panel" style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn" id="pulseBtn">Pulse Field</button>
+      <a class="btn gold" href="index.html">14-Zone Storefront</a>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span id="activeZoneTitle" class="gold-text">Zone 1 — Entrance</span>
+          <span id="activeZoneDesc" class="muted" style="margin-left:8px;">Outer arrival gate · Zero tracking · 432Hz/528Hz</span>
+        </div>
+        <a class="btn" href="index.html">Open Storefront &rarr;</a>
+      </div>
+      <div class="zone-strip" id="zoneStrip"></div>
+    </div>
+  </div>
+
+<!-- FMTV_WORLD_ENVIRONMENT_ENGINE -->
+
+<!-- FMTV_OBSERVATORY_ARMILLARY_UPGRADE -->
+<style id="fmtv-obs-style">
+  #fmtv-obs-hud {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 30;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.88);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-obs-hud h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #fbbf24;
+  }
+  #fmtv-obs-hud .fmtv-obs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  #fmtv-obs-hud label {
+    font-size: 10px;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #fmtv-obs-hud input {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-meta {
+    color: #cbd5e1;
+    line-height: 1.38;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  #fmtv-obs-hud button {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fef3c7;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  #fmtv-obs-hud button:hover {
+    background: rgba(245, 158, 11, 0.32);
+  }
+</style>
+<div id="fmtv-obs-hud" aria-label="Observatory Star Telemetry and Armillary Deck">
+  <h3>Observatory &amp; Armillary Globe</h3>
+  <div class="fmtv-obs-grid">
+    <label>Latitude (deg)
+      <input id="fmtv-lat" type="number" step="0.01" value="-37.47" />
+    </label>
+    <label>Longitude (deg)
+      <input id="fmtv-lon" type="number" step="0.01" value="174.71" />
+    </label>
+  </div>
+  <div class="fmtv-obs-meta" id="fmtv-telem-readout">LST: --h --m --s · Alt: --° · Az: --°</div>
+  <div class="fmtv-obs-actions">
+    <button type="button" id="fmtv-deck-toggle">Upper Deck / Elevator View</button>
+    <button type="button" id="fmtv-loc-wc">West Coast NZ</button>
+  </div>
+</div>
+
+<!-- FMTV_3D_HOLOGRAPHIC_PEDESTALS_3_TO_5400 -->
+<style id="fmtv-pedestal-hud-style">
+  #fmtv-pedestal-hud {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 32;
+    width: 310px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-pedestal-hud h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #38bdf8;
+  }
+  #fmtv-pedestal-hud select {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+  #fmtv-pedestal-hud .fmtv-ped-meta {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  #fmtv-pedestal-hud .fmtv-ped-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #fmtv-pedestal-hud button, #fmtv-pedestal-hud a.fmtv-ped-order {
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #fmtv-pedestal-hud button:hover, #fmtv-pedestal-hud a.fmtv-ped-order:hover {
+    background: rgba(56, 189, 248, 0.34);
+  }
+</style>
+<div id="fmtv-pedestal-hud" aria-label="3D Holographic Book Pedestals ($3 to $5,400)">
+  <h3>Holographic Book Pedestals ($3 – $5,400)</h3>
+  <select id="fmtv-tier-select" aria-label="Select Harmonic Book Tier"></select>
+  <div class="fmtv-ped-meta" id="fmtv-ped-summary"></div>
+  <div class="fmtv-ped-row">
+    <button type="button" id="fmtv-ped-prev">Prev</button>
+    <button type="button" id="fmtv-ped-next">Next</button>
+    <a class="fmtv-ped-order" id="fmtv-ped-buy" href="mailto:fluidmotion.tv@gmail.com">Order Direct</a>
+  </div>
+</div>
+
+<!-- FMTV_CHRISTMAS_SPECIALS_SHOWCASE -->
+<style id="fmtv-xmas-style">
+  #fmtv-xmas-panel {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 33;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-xmas-panel h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #34d399;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-desc {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #fmtv-xmas-panel button, #fmtv-xmas-panel a.fmtv-xmas-buy {
+    background: rgba(52, 211, 153, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #ecfdf5;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #fmtv-xmas-panel button:hover, #fmtv-xmas-panel a.fmtv-xmas-buy:hover {
+    background: rgba(52, 211, 153, 0.34);
+  }
+</style>
+<div id="fmtv-xmas-panel" aria-label="Christmas Specials Showcase">
+  <h3>Christmas Specials · Harmonic Editions</h3>
+  <div class="fmtv-xmas-desc" id="fmtv-xmas-detail"></div>
+  <div class="fmtv-xmas-row">
+    <button type="button" id="fmtv-xmas-prev">Prev Special</button>
+    <button type="button" id="fmtv-xmas-next">Next Special</button>
+    <a class="fmtv-xmas-buy" id="fmtv-xmas-link" href="mailto:fluidmotion.tv@gmail.com">Claim Special</a>
+  </div>
+</div>
+
+</body>
+</html>

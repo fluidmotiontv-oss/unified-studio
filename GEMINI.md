@@ -1,0 +1,6 @@
+# Unified Studio — Dragon 9 & Fluid Motion TV Guidelines
+
+- **Master Memory Bank**: Always consult `/home/tim/GEMINI.md` and `/home/tim/DRAGON9_ECOSYSTEM_INDEX.md` for full node topology, ports, and SecretaryBot/Repoman inventories.
+- **Role of `~/unified-studio`**: Vite/Three.js storefront build, `MASTER_ECOSYSTEM.md`, 27-agent roster (`agents/agents.json`, `dragon_cron.py`, `agent_runner.py` — `agents/.last_run` is gitignored), 4 digital PDF ebooks (`ebooks/`), and treasury ledger (`deniro9_ledger.json`, snapshotted hourly by SecretaryBot).
+- **Live Public Site**: `www.fluidmotiontv.site` → `https://fluidmotiontv.site/` is deployed from `fluidmotiontv-oss/fluidmotiontv-site` (`main`, `.github/workflows/deploy-pages.yml`), connected to `https://api.fluidmotiontv.tech` (Dragon 9 Cloudflare Tunnel → `127.0.0.1:5000`).
+- **Invariants**: Always spell **Fluid Motion TV**; USD pricing strictly multiples of 3 & 9 (`$3–$5,400`); PayPal exclusively `fluidmotion.tv@gmail.com`; digital ebooks & curated assets only (never sell raw backend code); local MP3 audio only (no Spotify embeds); preserve Kombucha easter egg; West Coast, New Zealand (Tauranganui) only; antiX Linux SysVinit/runit (never `systemd`).
